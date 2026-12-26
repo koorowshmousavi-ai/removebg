@@ -26,6 +26,10 @@ jobs:
         working-directory: app
         env:
           TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+      - run: npx -y @tgcloud/cli@0.3.0 migrate --safe
+        working-directory: app
+        env:
+          TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
       - run: npx -y @tgcloud/cli@0.3.0 webhook sync
         working-directory: app
         env:
